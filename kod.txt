@@ -1,0 +1,36 @@
+create database bakkal
+go
+use bakkal;
+go 
+create table dükkan (
+ürün_id int primary key,
+ürün_adı varchar(20),
+ürün_sayısı int)
+create table toptancı(
+toptancı_id int primary key,
+ürün_id int,
+ürün_adı varchar(20),
+ürün_miktarı int,
+müşteri_id int,
+toptancı_adres varchar(20))
+create table kategori(
+kategori_id int primary key,
+kategori_adı varchar(20),
+kategori_sayısı int,
+kategori_ürün varchar(20),
+ürün_id int)
+create table siparis(
+siparis_id int primary key,
+ürün_id int,
+siparis_türü varchar(20),
+siparis_içeriği varchar(20),
+siparis_adres varchar(20))
+create table borç(
+ürün_id int primary key,
+toptancı_id int,
+borc_miktarı money)
+create table firma(
+firma_id int primary key,
+firma_adı varchar(20),
+siparis_id int,
+firma_bakiye int)
